@@ -1,5 +1,5 @@
 #!/bin/bash
-# 安装展厅监控的 systemd 服务（在 161.200 上执行）
+# 安装展厅监控的 systemd 服务（在 平台主机 上执行）
 set -u
 BASE=/opt/exh-monitor
 SRC=/tmp/exhpkg/deploy

@@ -358,7 +358,7 @@
       "note": "2026-09-22 起停用：展厅大屏并入 IT统一运维平台的「IT统一运维日报」（四类监控汇总，见 mon_daily.py）。要恢复改成 enabled=true 即可；应急补发用 daily_report.bat（--daily-report --force）"
     },
     "app": {
-      "client_id": "dingpjorlbx3a7rm8brz",
+      "client_id": "YOUR_DINGTALK_APPKEY_OLD",
       "client_secret": "JelUEUYTKqEeDWTk9apCquMxzyf4khSy7rBihLZ9dFy-PAjfv5g0gaFh0L3yHCbm"
     },
     "ack_silence_hours": 24,

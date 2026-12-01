@@ -27,7 +27,7 @@
 **影响**：`bmc-exporter` 的 25s 超时反复误判，导致 `bmc_up` 在 0/1 抖动，触发 `BmcDown` 反复"断开/恢复"告警。
 
 **已做止血**（运维侧，已完成）：
-- 161.200 `/opt/h3c-monitor/conf/bmc.json` 顶层 `read_timeout 25→60`（备份 `bmc.json.bak-rt-1791855403`），`systemctl restart bmc-exporter`；
+- 平台主机 `/opt/h3c-monitor/conf/bmc.json` 顶层 `read_timeout 25→60`（备份 `bmc.json.bak-rt-1791855403`），`systemctl restart bmc-exporter`；
 - 验证：`bmc_up(192.0.2.201)=1`、无新 `FAST 失败`，抖动告警已止。
 
 **本单目标**：升级 iDRAC with Lifecycle Controller 固件，恢复 Redfish/HTTPS 亚秒级响应，从根上消除慢与监控误判。
@@ -71,7 +71,7 @@
 在跳板机 192.0.2.200 上执行（密码走变量，不落盘）：
 
 ```bash
-MON_PWD='YOUR_PASSWORD'  # 161.200 登录口令（此处仅示例，按现场规范）
+MON_PWD='YOUR_PASSWORD'  # 平台主机 登录口令（此处仅示例，按现场规范）
 # 记录升级前版本
 racadm -r 192.0.2.201 -u root -p YOUR_BMC_PASSWORD getversion > /tmp/201_before_version.txt
 racadm -r 192.0.2.201 -u root -p YOUR_BMC_PASSWORD swinventory > /tmp/201_before_swinv.txt
@@ -128,7 +128,7 @@ racadm -r 192.0.2.201 -u root -p YOUR_BMC_PASSWORD getversion | grep -i "iDRAC V
 curl -k -s -o /dev/null -w "http=%{http_code} startxfr=%{time_starttransfer}s total=%{time_total}s\n" \
   -u root:YOUR_BMC_PASSWORD https://192.0.2.201/redfish/v1/
 
-# 3) 监控侧确认（在 161.200 上）
+# 3) 监控侧确认（在 平台主机 上）
 curl -s localhost:9120/metrics | grep "bmc_up.*192.0.2.201"      # 应为 1
 grep 192.0.2.201 /opt/h3c-monitor/logs/bmc-exporter.log | tail    # 应无 FAST 失败、耗时回落到秒级
 ```

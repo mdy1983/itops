@@ -421,9 +421,11 @@ def cached_rows(key, ttl, sql, args=None, versions=()):
 # --------------------------------------------------------------------------
 # 数据库结构自愈（首次启动或升级时自动补齐账号表 / 设备来源字段）
 # --------------------------------------------------------------------------
+# 初始账号：密码不在源码里。首次建号时从环境变量 MON_INIT_PWD_<用户名大写> 读取，
+# 未设置则随机生成并打印到启动日志（仅打印一次）。
 DEFAULT_USERS = [
-    ("admin", "Mon@Admin2026", "系统管理员", "admin"),
-    ("viewer", "Mon@View2026", "只读用户", "viewer"),
+    ("admin", "系统管理员", "admin"),
+    ("viewer", "只读用户", "viewer"),
 ]
 
 
@@ -696,12 +698,17 @@ def ensure_schema():
                 KEY idx_cat (category)
               ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
               COMMENT='用户操作日志(全站行为,中文分类,保留6个月)'""")
-            for uname, pw, disp, role in DEFAULT_USERS:
+            for uname, disp, role in DEFAULT_USERS:
                 cur.execute("SELECT id FROM mon_user WHERE username=%s", (uname,))
                 if not cur.fetchone():
+                    pw = os.environ.get("MON_INIT_PWD_" + uname.upper()) \
+                        or secrets.token_urlsafe(12)
                     cur.execute("""INSERT INTO mon_user (username, password_hash, display_name, role)
                                    VALUES (%s,%s,%s,%s)""",
                                 (uname, generate_password_hash(pw), disp, role))
+                    print("[ensure_schema] init user '%s' initial password: %s "
+                          "(set env MON_INIT_PWD_%s to control it)"
+                          % (uname, pw, uname.upper()), flush=True)
         conn.close()
     except Exception as e:                                    # pragma: no cover
         print("[ensure_schema] %s" % e)
@@ -6211,7 +6218,7 @@ EXH_CFG_MAP = {
 def _sync_exh_config(form) -> str:
     """把 /config 里改的「展厅大屏巡检」配置写回巡检程序的 config.json。
 
-    平台与展厅巡检跑在同一台机器（161.200），直接改文件即可；巡检 --loop 每轮
+    平台与展厅巡检跑在同一台机器（平台主机），直接改文件即可；巡检 --loop 每轮
     结束会重新加载配置，所以**下一轮自动生效，不用重启服务**。
     返回一句提示（追加到 flash 文案里）。
     """
@@ -6250,7 +6257,7 @@ def _sync_exh_config(form) -> str:
 def _push_exh_interval(value: int) -> str:
     """把「展厅大屏巡检间隔」下发到采集机 162.170 的报表服务。
 
-    平台 exhibition_api.base_url 指向 161.200:8081（实测无监听，历史遗留），
+    平台 exhibition_api.base_url 指向 平台主机:8081（实测无监听，历史遗留），
     所以用新增的 collector_url 直连采集机；token 复用同一段的 bot_token。
     采集机巡检每轮重新加载 config.json，下发后下一轮自动生效，无需重启服务。
     """
@@ -8745,7 +8752,7 @@ def password_self():
 
 # --------------------------------------------------------------------------
 # ==========================================================================
-# Nginx 服务器管理（163.50）/ 交换机 3D 端口与命令行 / AI 助手
+# Nginx 服务器管理（目标主机）/ 交换机 3D 端口与命令行 / AI 助手
 # ==========================================================================
 def api_login_required(fn):
     """JSON API 的登录校验：/api/* 在 _guard 里是公开前缀，这里补登录。"""

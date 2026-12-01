@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""从 161.200 下载 mon-platform 源码包到 C:\\ITops。密码走环境变量 MON_PWD。"""
+"""从 平台主机 下载 mon-platform 源码包到 C:\\ITops。密码走环境变量 MON_PWD。"""
 import os, sys, paramiko
 
 for k in ("http_proxy", "https_proxy", "all_proxy", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):

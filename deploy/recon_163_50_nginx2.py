@@ -1,4 +1,4 @@
-"""163.50 第二轮勘察：证书 / prefix / 站点模板 / 160.60 后端协议 / DNS。"""
+"""目标主机 第二轮勘察：证书 / prefix / 站点模板 / 160.60 后端协议 / DNS。"""
 import json
 import paramiko
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""幂等回填钉钉 OA 事件订阅参数到 161.200 的平台配置。
+"""幂等回填钉钉 OA 事件订阅参数到 平台主机 的平台配置。
 
-用法（在 161.200 上执行，或本地用 MON_PWD 远程执行）：
+用法（在 平台主机 上执行，或本地用 MON_PWD 远程执行）：
     python3 deploy/set_dingtalk_oa.py --aes-key XXXXX --token YYYYY [--corp-id ZZZZ]
 
 行为：

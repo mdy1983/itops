@@ -1,4 +1,4 @@
-"""在 163.50 临时建一组多端口探针 server，一次 reload 对比 6 种反代参数组合。"""
+"""在 目标主机 临时建一组多端口探针 server，一次 reload 对比 6 种反代参数组合。"""
 import base64
 import json
 import time

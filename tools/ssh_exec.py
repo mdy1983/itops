@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ssh_exec.py — 在 161.200（展厅/平台应用服务器）上执行一条远程命令。
+"""ssh_exec.py — 在 平台主机（展厅/平台应用服务器）上执行一条远程命令。
 
 用法（密码走环境变量，不落盘）：
     MON_PWD='xxx' python tools/ssh_exec.py 'ls /opt/exh-monitor/data'

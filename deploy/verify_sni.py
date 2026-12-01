@@ -24,7 +24,7 @@ try:
         print("  %-44s -> %s" % (name, out or "(空)"), flush=True)
 
     print(flush=True)
-    print("=== 163.50 上 json_access.log 里该域名记录(确认请求到达本机) ===", flush=True)
+    print("=== 目标主机 上 json_access.log 里该域名记录(确认请求到达本机) ===", flush=True)
     _, o, e = c.exec_command("grep -a 'opengaussmobile' /usr/local/nginx/logs/json_access.log 2>/dev/null | tail -4",
                              timeout=40)
     print(o.read().decode("utf-8", "replace")[:1200], flush=True)

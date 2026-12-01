@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""诊断 161.200 SSH 握手失败：直接读 banner + 长超时重试连接。"""
+"""诊断 平台主机 SSH 握手失败：直接读 banner + 长超时重试连接。"""
 import os, socket, time
 for k in ("http_proxy", "https_proxy", "all_proxy", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
     os.environ.pop(k, None)

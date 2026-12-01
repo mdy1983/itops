@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""平台恢复后的一键部署：把 patch_arp_pct.py 投递到 161.200 执行并重启 mon-platform。
+"""平台恢复后的一键部署：把 patch_arp_pct.py 投递到 平台主机 执行并重启 mon-platform。
 
 用法（本机）：
     MON_PWD='xxx' python deploy/deploy_arp_pct.py
-前提：161.200 的 SSH 已恢复（脚本会先探测，不通则明确报错、不改动任何文件）。
+前提：平台主机 的 SSH 已恢复（脚本会先探测，不通则明确报错、不改动任何文件）。
 """
 import base64
 import io

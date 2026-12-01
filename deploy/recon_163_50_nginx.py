@@ -1,4 +1,4 @@
-"""163.50 nginx 勘察：片段文件 / upstream / 160.60 相关配置 / 证书 / 站点模板。"""
+"""目标主机 nginx 勘察：片段文件 / upstream / 160.60 相关配置 / 证书 / 站点模板。"""
 import json
 import paramiko
 
@@ -34,7 +34,7 @@ CMDS = [
      "ls -d /opt/nginx/html 2>&1 | head -3; ls -d /usr/local/nginx/html 2>&1 | head -3"),
     ("virtual/sit 目录示例",
      "ls /usr/local/nginx/virtual/sit/ 2>/dev/null | head -8"),
-    ("160.60 端口连通性(从163.50)",
+    ("160.60 端口连通性(从目标主机)",
      "for p in 80 443 9113 30000; do (timeout 3 bash -c \"echo > /dev/tcp/192.0.2.60/$p\" "
      "2>/dev/null && echo \"$p OPEN\" || echo \"$p closed\"); done"),
 ]

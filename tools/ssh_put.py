@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ssh_put.py — 通过 SFTP 上传/下载 161.200 上的文件（自动备份远端旧文件）。
+"""ssh_put.py — 通过 SFTP 上传/下载 平台主机 上的文件（自动备份远端旧文件）。
 
 用法：
     MON_PWD=xxx python tools/ssh_put.py put <local> <remote>      # 上传（先备份 .bak-<ts>）

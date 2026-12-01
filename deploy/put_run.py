@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""上传本地文件到 161.200 并在服务器上执行（base64 直传，规避引号转义）。
+"""上传本地文件到 平台主机 并在服务器上执行（base64 直传，规避引号转义）。
 
 用法:
     MON_PWD=xxx python deploy/put_run.py <local_file> <remote_path> [--run "<cmd>"]

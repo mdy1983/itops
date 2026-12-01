@@ -3,7 +3,7 @@
 """
 平台侧：补齐「钉钉按钮确认 → 群里回显处理结果」+ 网页/机器人双通道闭环。
 
-改动（161.200 /opt/mon-platform）
+改动（平台主机 /opt/mon-platform）
 1. conf/config.json: alert_push.notify_on_confirm false -> true
    （mon_alert.NOTIFY_ON_CONFIRM 是模块级常量，需重启 mon-platform 生效）
 2. mon_alert.notify_confirmed(): 消息补「处理结果」与告警中心链接，

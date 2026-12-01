@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""直接用 paramiko 把本地文件传到 161.200（不走 shell，规避路径转换）。
+"""直接用 paramiko 把本地文件传到 平台主机（不走 shell，规避路径转换）。
 
 用法:
     MON_PWD=xxx python deploy/put2.py <local> <remote>

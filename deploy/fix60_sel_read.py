@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """只读：读取 192.0.2.60 (sby-db-01 R740) iDRAC 的 SEL 与系统健康，
-确认锁死 Critical 汇总的是否为旧硬盘事件。保存 SEL 到 161.200。"""
+确认锁死 Critical 汇总的是否为旧硬盘事件。保存 SEL 到 平台主机。"""
 import paramiko, time, sys
 
 HOST, USER, PWD = "192.0.2.60", "root", "YOUR_BMC_PASSWORD"

@@ -3,7 +3,7 @@
 """
 平台侧：把「展厅采集间隔」与「展厅大屏巡检间隔」合并为一个入口，并下发到采集机。
 
-改动（161.200 /opt/mon-platform）
+改动（平台主机 /opt/mon-platform）
 1. app.py 配置页隐藏 interval_exhibition；保存 exh_interval_minutes 时
    - 自动把同值写入 interval_exhibition（平台采集节流，保持数据一致）
    - 调用 _push_exh_interval() 下发到采集机 162.170 的 /bot/config
@@ -11,7 +11,7 @@
 2. app.py 新增 _push_exh_interval()：用 exhibition_api.collector_url（新增）+
    exhibition_api.token，GET 采集机报表服务 /bot/config?token=&interval=
 3. conf/config.json 的 exhibition_api 增 collector_url = http://192.0.2.170:8081
-   （原 base_url 指向 161.200:8081，实测无监听，是历史遗留失效地址）
+   （原 base_url 指向 平台主机:8081，实测无监听，是历史遗留失效地址）
 4. tools/collect.py 让 interval_exhibition 真正生效：
    - collect_exhibition() 纳入 run() 的 due() 节流
    - due() 排除采集机逐屏上报写的 collect_run（note='来自 xxx'），
@@ -39,7 +39,7 @@ CONF = ROOT / "conf" / "config.json"
 PUSH_FN = '''def _push_exh_interval(value: int) -> str:
     """把「展厅大屏巡检间隔」下发到采集机 162.170 的报表服务。
 
-    平台 exhibition_api.base_url 指向 161.200:8081（实测无监听，历史遗留），
+    平台 exhibition_api.base_url 指向 平台主机:8081（实测无监听，历史遗留），
     所以用新增的 collector_url 直连采集机；token 复用同一段的 bot_token。
     采集机巡检每轮重新加载 config.json，下发后下一轮自动生效，无需重启服务。
     """

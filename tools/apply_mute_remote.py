@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""apply_mute_remote.py — 把「告警静音」部署到 161.200（展厅巡检侧）。
+"""apply_mute_remote.py — 把「告警静音」部署到 平台主机（展厅巡检侧）。
 
 做了三件事（幂等、可重复执行）：
   1. 上传本地 monitor_alert.py → /opt/exh-monitor/monitor_alert.py（自动备份旧文件）

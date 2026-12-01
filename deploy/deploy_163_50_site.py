@@ -1,4 +1,4 @@
-"""在 163.50 部署 opengaussmobile 站点配置：写入 → nginx -t → reload → 验证。"""
+"""在 目标主机 部署 opengaussmobile 站点配置：写入 → nginx -t → reload → 验证。"""
 import base64
 import json
 import posixpath
@@ -19,7 +19,7 @@ LOCATION_CONF_EMPTY = """# 通用 location 片段（opengaussmobile 引入）
 # 如需补充规则，请先确认与站点其它 location 不冲突。
 """
 
-# ---- 站点配置（按需求落地 + 针对 163.50 实际环境适配）----
+# ---- 站点配置（按需求落地 + 针对 目标主机 实际环境适配）----
 SITE_CONF = r"""# ============================================================
 # opengaussmobile 站点   后端：https://192.0.2.60
 # 生成：2026-11-11

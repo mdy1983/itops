@@ -28,7 +28,7 @@
 | 项 | 值 |
 |---|---|
 | 应用名称 | **IT运维机器人**（AppId `5010061240`） |
-| AppKey（client_id） | `ding2up00c5oasi3fnua` |
+| AppKey（client_id） | `YOUR_DINGTALK_APPKEY` |
 | AppSecret | 已配置在 `conf/config.json → dingtalk_oa`（不外传） |
 | CorpId | `dingc268a9c97be7590affe93478753d9884`（深圳市示例云科技有限公司） |
 | 回调地址（登录） | `https://itops.example.com/login/dingtalk/callback` |
@@ -36,7 +36,7 @@
 | 事件订阅推送方式 | **HTTP 推送**（加密模式） |
 | 加密 aes_key / 签名 token | 已配置在 `conf/config.json → dingtalk_oa`（aes_key 43 位仅 a-zA-Z0-9；token 32 位） |
 
-> 注：原先 `dingtalk_login` 段里的另一套 AppKey（`dingpjorlbx3a7rm8brz`）**已失效**
+> 注：原先 `dingtalk_login` 段里的另一套 AppKey（`YOUR_DINGTALK_APPKEY_OLD`）**已失效**
 > （钉钉返回 `invalidClientIdOrSecret`），现已统一到上面这个可用应用。
 
 ---
@@ -46,7 +46,7 @@
 | # | 坑 | 正确做法 |
 |---|---|---|
 | 1 | **AES 的 IV 用错** | IV = `Base64_Decode(aes_key + "=")` 的**前 16 字节**（AESKey 前 16 字节），**不是** aes_key 字符串的前 16 个字符 |
-| 2 | **owner_key 用错** | 后台「事件订阅」是**按应用维度**推送，owner_key = **AppKey**（`ding2up00c5oasi3fnua`），不是 CorpId。（CorpId 只适用于老的 `register_call_back` 接口按企业维度注册的场景） |
+| 2 | **owner_key 用错** | 后台「事件订阅」是**按应用维度**推送，owner_key = **AppKey**（`YOUR_DINGTALK_APPKEY`），不是 CorpId。（CorpId 只适用于老的 `register_call_back` 接口按企业维度注册的场景） |
 | 3 | **aes_key 字符集非法** | EncodingAESKey 固定 43 位，**只能**用 `a-z A-Z 0-9`（62 字符）。含 `+` `/` 会导致 Base64 解码长度不对、钉钉校验失败 |
 | 4 | **解密失败返回明文** | 解密失败时**也必须返回加密的 success**（`{msg_signature,timeStamp,nonce,encrypt}`）。返回明文 `{"msg":"success"}` 会让后台保存报「HTTP请求结果校验返回字段值失败」，且事件订阅列表不出现 |
 
@@ -63,7 +63,7 @@ encrypt = Base64(AES_CBC_PKCS7(random(16) + msg_len(4,网络字节序) + msg + o
 ### 1.1 钉钉后台操作步骤
 
 **① 进入应用详情**
-开发者后台 → 应用管理 → 企业内部应用 → 找到 AppKey 为 `ding2up00c5oasi3fnua` 的应用 → 点进详情。
+开发者后台 → 应用管理 → 企业内部应用 → 找到 AppKey 为 `YOUR_DINGTALK_APPKEY` 的应用 → 点进详情。
 
 **② 配置回调地址（登录与分享）**
 左侧「应用能力」→ **登录与分享**（部分版本叫「登录与免登」）→ 「添加回调地址」→ 填：
@@ -155,7 +155,7 @@ https://itops.example.com/oa/dingtalk/callback
 
     ```json
     "dingtalk_oa": {
-      "client_id": "ding2up00c5oasi3fnua",
+      "client_id": "YOUR_DINGTALK_APPKEY",
       "client_secret": "……",
       "aes_key": "<钉钉后台的 EncodingAESKey>",
       "token":    "<钉钉后台的签名 token>",
@@ -616,7 +616,7 @@ pad_len(v) = "0" + len(v) + v   （len < 10 时）否则 len(v) + v
 - 密码只存于 `conf/config.json`（服务器本地，权限 600），不进数据库。
 
 ### 实测结论（2026-11-12）
-- 9 个平台从 161.200 全部可达 ✅
+- 9 个平台从 平台主机 全部可达 ✅
 - H3C 三家（防火墙 / 核心交换机 / 无线控制器）免密登录成功，返回有效 sessionid ✅
 - PVE 两台免密登录成功（ARM 集群 `space-pve-arm`、x86 集群 `space-pve`），
   反代首页返回 200 且已是登录态 ✅
@@ -640,7 +640,7 @@ pad_len(v) = "0" + len(v) + v   （len < 10 时）否则 len(v) + v
 | `/opt/mon-platform/app.py` | 2026-11-12 新增：登录两阶段 MFA、钉钉登录 MFA、账号列表 MFA 列、`/mfa/*` 管理页与路由、MFA 样式 |
 | DB `mon_platform` | 新增表 `oa_task`、`oa_template_map`、`oa_cb_seen`、`oa_chain_step`、`mon_user_mfa`、`vpn_user`、`vpn_op_log`；`mon_user` 加 `mfa_secret/mfa_enabled/mfa_bound_at/mfa_last_code`；`app_config` 加 `interval_vpn=360` |
 
-备份：`app.py.bak-oa-*`、`app.py.bak-oa2-*`、`config.json.bak-oa-*`（均在 161.200 对应目录）。
+备份：`app.py.bak-oa-*`、`app.py.bak-oa2-*`、`config.json.bak-oa-*`（均在 平台主机 对应目录）。
 补丁（幂等可重放）：`deploy/patch_oa_platform.py`、`deploy/patch_oa_platform2.py`、`deploy/init_oa_config.py`、`deploy/set_dingtalk_oa.py`。
 备份另含 `mon_oa.py.bak-aesfix-*`、`mon_oa.py.bak-offboard-*`、`app.py.bak-offboard-*`。
 本地源码副本已同步：`C:\ITops\mon-platform\`、`统一监控平台\deploy\mon-platform\`。
