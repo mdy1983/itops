@@ -1,0 +1,57 @@
+# 真实配置与凭据（请勿提交）
+config.json
+**/config.json
+!config.example.json
+!**/config.example.json
+*.bak*
+*_secret*
+*_cred*
+_js_mfa_secret.json
+
+# 运行时数据
+data/
+logs/
+shots/
+output/
+*.log
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 临时/诊断文件
+_*
+deploy/_*
+*.pid
+*.lock
+*.tmp
+
+# 截图与媒体（含业务画面）
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+
+# 本地虚拟环境/缓存
+node_modules/
+.cache/
+
+# 其它可能含真实数据的配置
+**/devices.json
+**/bmc.json
+**/region_switches.json
+**/acks.json
+**/alert_mute.json
+**/state.json

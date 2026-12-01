@@ -1,0 +1,18 @@
+[Unit]
+Description=展厅大屏巡检问答机器人（钉钉 Stream 常驻）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/exh-monitor
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/root
+ExecStart=/opt/exh-monitor/venv/bin/python /opt/exh-monitor/dingtalk_bot.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/opt/exh-monitor/logs/dingtalk_bot.out.log
+StandardError=append:/opt/exh-monitor/logs/dingtalk_bot.err.log
+
+[Install]
+WantedBy=multi-user.target

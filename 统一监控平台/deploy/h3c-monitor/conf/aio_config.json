@@ -1,0 +1,29 @@
+{
+  "prometheus_url": "http://203.0.113.1:9090",
+  "devices_file": "/opt/h3c-monitor/conf/devices.json",
+  "rules_file": "/etc/prometheus/rules/h3c_rules.yml",
+  "dingtalk_webhook": "https://oapi.dingtalk.com/robot/send?access_token=YOUR_DINGTALK_TOKEN",
+  "dingtalk_sign_secret": "",
+  "dingtalk_client_id": "",
+  "dingtalk_client_secret": "",
+  "llm_base": "https://tokenhub.tencentmaas.com/v1",
+  "llm_key": "sk-YOUR_LLM_API_KEY",
+  "llm_model": "deepseek-v4-pro",
+  "alert_poll_seconds": 30,
+  "daily_report_time": "08:00",
+  "report_dir": "/var/www/h3c-report",
+  "report_url": "http://192.0.2.200:8088",
+  "at_mobiles": [],
+  "self_heal_enabled": true,
+  "low_risk_auto": true,
+  "notify_severities": [
+    "critical"
+  ],
+  "heal_notify": false,
+  "pve_hosts": [],
+  "http_port": 8000,
+  "daily_report_enabled": false,
+  "alert_notify_interval_hours": 24,
+  "alert_recover_grace_minutes": 30,
+  "alert_confirm_rounds": 2
+}

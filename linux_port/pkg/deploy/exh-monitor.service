@@ -1,0 +1,26 @@
+[Unit]
+Description=展厅大屏 VNC 巡检（常驻，内部每 5 分钟一轮）
+Documentation=file:///opt/exh-monitor/README-LINUX.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/exh-monitor
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/root
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+# 用 --loop 而不是「timer + --once」：
+#   采集靠 Xvfb + Wine RealVNC Viewer 常驻会话，进程一退会话就成孤儿进程，
+#   每轮重连 24 台要 4.5 分钟；常驻后每轮只需重新抓图（约 40 秒）。
+# 时间窗/节假日/暂停日都由程序内部按 config.schedule 判定。
+ExecStart=/opt/exh-monitor/venv/bin/python /opt/exh-monitor/exh_monitor.py --loop
+Restart=always
+RestartSec=15
+TimeoutStopSec=60
+Nice=5
+StandardOutput=append:/opt/exh-monitor/logs/exh-monitor.out.log
+StandardError=append:/opt/exh-monitor/logs/exh-monitor.err.log
+
+[Install]
+WantedBy=multi-user.target

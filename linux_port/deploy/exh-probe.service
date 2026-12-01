@@ -1,0 +1,12 @@
+[Unit]
+Description=每周重新探测展厅各屏真实分辨率
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/exh-monitor
+Environment=HOME=/root
+Environment=PYTHONUNBUFFERED=1
+# 串行探测（winedbg 按进程名取 PID，必须只有一个 Viewer 在跑）
+ExecStart=/opt/exh-monitor/venv/bin/python /opt/exh-monitor/exh_screen.py probe all
+TimeoutStartSec=1800

@@ -1,0 +1,445 @@
+{
+  "targets": [
+    {
+      "name": "右侧6个屏",
+      "slug": "right6",
+      "host": "192.0.2.225",
+      "screens": 6,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true,
+      "cursor": {
+        "to_ratio": [
+          0.99,
+          0.5
+        ],
+        "click_points": [
+          [
+            0.1567,
+            0.5
+          ],
+          [
+            0.8233,
+            0.5
+          ],
+          [
+            0.99,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "左1上",
+      "slug": "left1a",
+      "host": "192.0.2.122",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左1中",
+      "slug": "left1b",
+      "host": "192.0.2.127",
+      "screens": 1,
+      "screen_width": 1024,
+      "screen_height": 768,
+      "enabled": true
+    },
+    {
+      "name": "左1下",
+      "slug": "left1c",
+      "host": "192.0.2.235",
+      "screens": 1,
+      "screen_width": 1024,
+      "screen_height": 768,
+      "enabled": true
+    },
+    {
+      "name": "左2上",
+      "slug": "left2a",
+      "host": "192.0.2.28",
+      "screens": 1,
+      "screen_width": 1024,
+      "screen_height": 768,
+      "enabled": true,
+      "cursor": {
+        "to_ratio": [
+          0.94,
+          0.5
+        ],
+        "click_after_park": true
+      }
+    },
+    {
+      "name": "左2中",
+      "slug": "left2b",
+      "host": "192.0.2.30",
+      "screens": 1,
+      "screen_width": 1024,
+      "screen_height": 768,
+      "enabled": true,
+      "cursor": {
+        "to_ratio": [
+          0.94,
+          0.5
+        ],
+        "click_after_park": true
+      }
+    },
+    {
+      "name": "左2下",
+      "slug": "left2c",
+      "host": "192.0.2.31",
+      "screens": 1,
+      "screen_width": 1024,
+      "screen_height": 768,
+      "enabled": true,
+      "cursor": {
+        "to_ratio": [
+          0.94,
+          0.5
+        ],
+        "click_after_park": true
+      }
+    },
+    {
+      "name": "右侧-logo屏-192.0.2.15",
+      "slug": "rlogo",
+      "host": "192.0.2.15",
+      "screens": 1,
+      "screen_width": 3840,
+      "screen_height": 2160,
+      "enabled": true,
+      "detection": {
+        "change_alert": false
+      },
+      "alert_kinds": [
+        "blank",
+        "crash"
+      ]
+    },
+    {
+      "name": "右侧-屏幕10-机器人管理后台",
+      "slug": "rs10",
+      "host": "192.0.2.14",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true,
+      "detection": {
+        "fullscreen_check": true,
+        "fullscreen_top_brightness": 120
+      }
+    },
+    {
+      "name": "右侧-屏幕11-机器人巡检地图-192.0.2.96",
+      "slug": "rs11",
+      "host": "192.0.2.96",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "右侧-屏幕9：网关触摸屏192.0.2.77",
+      "slug": "rs9",
+      "host": "192.0.2.77",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "后端-屏幕1-示例集团---本体平台-节能监控：192.0.2.43",
+      "slug": "bs1",
+      "host": "192.0.2.43",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "后端-屏幕2-示例集团---数据平台-首页概览：192.0.2.21",
+      "slug": "bs2",
+      "host": "192.0.2.21",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "后端-屏幕3-示例集团-AI-Agent--AI-Agent配置平台--对话测试-工业领域",
+      "slug": "bs3",
+      "host": "192.0.2.20",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "后端-屏幕4-示例集团---数据与算法-算法平台-首页概览：192.0.2.22",
+      "slug": "bs4",
+      "host": "192.0.2.22",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左侧-屏幕10-示例化工---安全监管平台-双层预防机制-总览",
+      "slug": "ls10",
+      "host": "192.0.2.32",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左侧-屏幕11-示例化工---安环管理--应急管理--应急监管-详情-192.0.2.26",
+      "slug": "ls11",
+      "host": "192.0.2.26",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左侧-屏幕12-安环管理--特殊作业票管理--作业许可证--作业证列表--预览192.0.2.27",
+      "slug": "ls12",
+      "host": "192.0.2.27",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左侧-屏幕13示例化工--设备预测性维护-产线级驾驶舱（大屏）-192.0.2.61",
+      "slug": "ls13",
+      "host": "192.0.2.61",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左侧-屏幕14-示例化工--设备预测性维护--专家诊断系统--震动分析192.0.2.9",
+      "slug": "ls14",
+      "host": "192.0.2.9",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左侧-屏幕16：示例集团-能源管理-AI节能管理--节能模型管理",
+      "slug": "ls16",
+      "host": "192.0.2.12",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左侧-屏幕9-示例化工---安全监管平台-人员定位系统-人员定位实况图：192.0.2.16",
+      "slug": "ls9",
+      "host": "192.0.2.16",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true
+    },
+    {
+      "name": "左侧屏幕15--示例集团-首页--大屏--节能大屏综合展示（账号13566666669-Aa666669）",
+      "slug": "ls15",
+      "host": "192.0.2.23",
+      "screens": 1,
+      "screen_width": 1920,
+      "screen_height": 1080,
+      "enabled": true,
+      "window_hints": [
+        "左侧屏幕15"
+      ]
+    },
+    {
+      "name": "机房墙-屏1-问数-192.0.2.39",
+      "slug": "jf1",
+      "host": "192.0.2.39",
+      "screens": 1,
+      "screen_width": 3840,
+      "screen_height": 2160,
+      "enabled": true
+    }
+  ],
+  "schedule": {
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "start": "08:00",
+    "end": "18:00",
+    "interval_minutes": 5,
+    "skip_dates": [],
+    "extra_dates": [],
+    "alert_start": "09:30",
+    "follow_calendar": true,
+    "holidays": [],
+    "extra_workdays": []
+  },
+  "detection": {
+    "blank_std_threshold": 6.0,
+    "blank_mean_dark_threshold": 25.0,
+    "min_edge_density": 0.0035,
+    "min_unique_colors": 120,
+    "content_ratio_threshold": 0.35,
+    "blank_white_std_threshold": 12.0,
+    "blank_white_mean_threshold": 235.0,
+    "blank_black_std_threshold": 12.0,
+    "blank_black_mean_threshold": 45.0,
+    "baseline_samples": 20,
+    "baseline_min_samples": 5,
+    "run_ocr": true,
+    "ocr_max_boxes": 80,
+    "workers": 6,
+    "stale_frames_limit": 4,
+    "change_ratio_threshold": 0.7,
+    "change_alert": true,
+    "login_negative_check": true,
+    "login_weak_need_sparse": true,
+    "login_weak_edge_max": 0.03
+  },
+  "auto_refresh": {
+    "enabled": true,
+    "kinds": [
+      "blank",
+      "crash",
+      "no_page",
+      "fullscreen"
+    ],
+    "max_attempts": 2,
+    "wait_seconds": 12,
+    "keys": [
+      [
+        "f5"
+      ],
+      [
+        "ctrl",
+        "r"
+      ]
+    ],
+    "max_total_seconds": 180,
+    "notify_recovered": false,
+    "click_kinds": [
+      "login"
+    ],
+    "click_attempts": 2,
+    "click_wait_seconds": 12,
+    "click_kinds_note": "登录画面先移动鼠标到画面正中点击自愈；恢复则不告警。自愈失败（点击没送出/复检失败/仍是登录页）必须保留异常并告警。",
+    "crash_always_refresh": true,
+    "click_before_crash_refresh": true
+  },
+  "alert": {
+    "cooldown_minutes": 60,
+    "notify_recovery": true,
+    "at_all": false,
+    "at_mobiles": [],
+    "webhook_url": "https://oapi.dingtalk.com/robot/send?access_token=YOUR_DINGTALK_TOKEN",
+    "sign_secret": "",
+    "embed_image": false,
+    "max_images_per_alert": 3,
+    "daily_report": {
+      "enabled": false,
+      "time": "09:30",
+      "note": "2026-09-22 起停用：展厅大屏并入 IT统一运维平台的「IT统一运维日报」（四类监控汇总，见 mon_daily.py）。要恢复改成 enabled=true 即可；应急补发用 daily_report.bat（--daily-report --force）"
+    },
+    "app": {
+      "client_id": "dingpjorlbx3a7rm8brz",
+      "client_secret": "JelUEUYTKqEeDWTk9apCquMxzyf4khSy7rBihLZ9dFy-PAjfv5g0gaFh0L3yHCbm"
+    },
+    "ack_silence_hours": 24,
+    "ack_secret": "YOUR_ACK_HMAC_SECRET",
+    "platform_url": "http://192.0.2.200:8080"
+  },
+  "report": {
+    "enabled": true,
+    "port": 8081,
+    "bind": "203.0.113.0",
+    "base_url": "http://192.0.2.200:8081",
+    "bot_token": "YOUR_BOT_TOKEN"
+  },
+  "storage": {
+    "shots_keep_days": 7
+  },
+  "llm": {
+    "base_url": "https://tokenhub.tencentmaas.com/v1",
+    "api_key": "sk-YOUR_LLM_API_KEY",
+    "model": "deepseek-v3.2",
+    "timeout": 60,
+    "max_tokens": 1200,
+    "temperature": 0.5
+  },
+  "bot": {
+    "enabled": true
+  },
+  "platform": {
+    "enabled": true,
+    "url": "http://192.0.2.200:8080",
+    "token": "YOUR_PLATFORM_UPLOAD_TOKEN",
+    "note": "人工确认无异常（钉钉）后把状态同步到 IT统一运维平台的展厅大屏页"
+  },
+  "cursor": {
+    "park_after_inspect": true,
+    "mode": "center",
+    "to_ratio": [
+      0.94,
+      0.5
+    ],
+    "from_ratio": [
+      0.99,
+      0.5
+    ],
+    "steps": 8,
+    "settle": 0.1,
+    "click_after_park": true,
+    "note": "巡检收尾：每块屏最后把光标停到画面右侧中央并单击一下（点掉悬停菜单、避免鼠标残影）。个别屏可用 target.cursor 覆盖。"
+  },
+  "eventlog": {
+    "enabled": false,
+    "note": "事件日志采集保留在 192.0.2.170 本机计划任务执行并推送到平台；Linux 端不参与（详见迁移说明）",
+    "targets": [
+      {
+        "name": "后端-屏幕3-播控电脑",
+        "host": "192.0.2.20",
+        "user": "edy",
+        "pwd": "YOUR_PASSWORD"
+      }
+    ],
+    "window_hours": 24,
+    "min_count": 3,
+    "scan_interval_minutes": 30,
+    "alert_cooldown_hours": 24,
+    "max_items_per_alert": 8,
+    "hardware_provider_re": "whea-logger|^disk$|^ntfs$|volmgr|volsnap|kernel-pnp|kernel-power|acpi|iaStor|stornvme|nvme|^pci|hardware|e1dexpress|netwtw|^usb|disk space|netbt|browser"
+  },
+  "exh": {
+    "display_min": 120,
+    "display_max": 160,
+    "viewer_exe": "/opt/vnc-monitor/viewer/vncviewer.exe",
+    "wineprefix": "/opt/vnc-monitor/.wine",
+    "src_conf_dir": "/opt/mon-platform/vnc-conf",
+    "session_max_minutes": 720,
+    "max_sessions": 24,
+    "connect_timeout_seconds": 90,
+    "mem_guard_mb": 500,
+    "settle_interval": 0.7,
+    "note": "本机无 X 服务器，采集靠 Xvfb + Wine RealVNC Viewer；远端分辨率见 data/resolutions.json（可跑 exh_screen.py probe 重新探测）"
+  },
+  "runtime": {
+    "host": "192.0.2.200"
+  }
+}

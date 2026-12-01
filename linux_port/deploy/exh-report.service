@@ -1,0 +1,18 @@
+[Unit]
+Description=展厅大屏巡检报表服务 (HTTP :8081)
+Documentation=http://192.0.2.200:8081/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/exh-monitor
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/exh-monitor/venv/bin/python /opt/exh-monitor/report_server.py --port 8081 --host 203.0.113.0
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/exh-monitor/logs/report_server.out.log
+StandardError=append:/opt/exh-monitor/logs/report_server.err.log
+
+[Install]
+WantedBy=multi-user.target
